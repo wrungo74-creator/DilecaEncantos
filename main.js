@@ -1,5 +1,5 @@
 /* Dileca Encantos — comportamento do site.
-   Lê tudo de js/config.js (window.SITE). Sem bibliotecas externas. */
+   Lê tudo de config.js (window.SITE). Sem bibliotecas externas. */
 (function () {
   'use strict';
   var C = window.SITE || {};
@@ -61,7 +61,7 @@
     }).join('');
     return '<a class="skip" href="#main">Saltar para o conteúdo</a>' +
       '<header class="hd"><div class="wrap hd-in">' +
-      '<a class="brand" href="index.html" aria-label="Dileca Encantos, início"><img src="img/logo.png" alt="Dileca Encantos, Hair Style e Make Up" height="62"></a>' +
+      '<a class="brand" href="index.html" aria-label="Dileca Encantos, início"><img src="logo.png" alt="Dileca Encantos, Hair Style e Make Up" height="62"></a>' +
       '<nav class="nav" id="nav" aria-label="Principal">' + nav + '</nav>' +
       '<div class="hd-r"><a class="tel" href="tel:+' + C.whatsapp + '"><i class="ic" data-i="tel"></i>' + esc(C.phoneDisplay) + '</a>' +
       '<a class="btn btn-red btn-sm" href="marcar.html">Marcar</a>' +

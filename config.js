@@ -46,7 +46,7 @@ window.SITE = {
     eyebrow: 'Penteados & Make Up',
     title: 'Beleza que realça o teu <em>grande dia</em>',
     text: 'Penteados e maquilhagem com pronto atendimento. Marca a tua data pelo WhatsApp.',
-    image: ''       // ex.: 'img/hero.jpg'
+    image: ''       // ex.: 'hero.jpg'
   },
   strip: ['Penteados', 'Make Up', 'Pronto atendimento'],
   about: '',        // texto "Sobre a Dileca" (história, formação, o que a distingue)
@@ -63,16 +63,16 @@ window.SITE = {
 
   /* ---------- GALERIA DE FOTOS ----------
      cat: 'penteados' | 'maquilhagem' | 'noivas'
-     { src: 'img/galeria/noiva-01.jpg', cat: 'noivas', alt: 'Penteado apanhado' }
+     { src: 'galeria/noiva-01.jpg', cat: 'noivas', alt: 'Penteado apanhado' }
      w e h (largura e altura em px) são opcionais e evitam saltos ao carregar. */
   gallery: [],
 
   /* ---------- VÍDEOS (curtos, formato vertical) ----------
-     { src: 'video/noiva-01.mp4', poster: 'img/video-01.jpg', title: 'Penteado de noiva' } */
+     { src: 'noiva-01.mp4', poster: 'video-01.jpg', title: 'Penteado de noiva' } */
   videos: [],
 
   /* ---------- ANTES E DEPOIS (só com autorização da cliente) ----------
-     { before: 'img/antes-01.jpg', after: 'img/depois-01.jpg', title: 'Make up social' } */
+     { before: 'antes-01.jpg', after: 'depois-01.jpg', title: 'Make up social' } */
   transformations: [],
 
   /* ---------- TESTEMUNHOS (reais e autorizados) ----------

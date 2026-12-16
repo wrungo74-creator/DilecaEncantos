@@ -1,0 +1,16 @@
+SITE DILECA ENCANTOS (versao com todos os ficheiros soltos)
+
+Carrega TODOS estes ficheiros para a mesma pasta do GitHub, sem criar subpastas:
+ index.html, servicos.html, galeria.html, noivas.html, marcar.html
+ style.css, config.js, main.js
+ logo.png, favicon.png, apple-touch-icon.png, og.jpg
+
+Fotos e videos: carrega tambem soltos, na mesma pasta, e escreve so o nome
+do ficheiro no config.js. Exemplo:
+ { src: 'noiva-01.jpg', cat: 'noivas', alt: 'Penteado apanhado' }
+ hero: { image: 'principal.jpg' }
+ videos: { src: 'noiva-01.mp4', poster: 'capa-01.jpg', title: 'Penteado de noiva' }
+
+Tudo o que muda esta em config.js (textos, precos, contactos, fotos, morada).
+prototype: true mostra espacos em branco; prototype: false esconde o que estiver vazio.
+Confirmar: o numero 845 569 583 e o WhatsApp comercial?
