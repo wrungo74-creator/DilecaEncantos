@@ -290,3 +290,8 @@ dialog.lb::backdrop{background:rgba(10,8,8,.94)}
 @media(max-width:600px){.eyebrow{letter-spacing:.12em;font-size:11px}}
 .card-ic{width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;margin-bottom:4px}
 .card-b .price-note{font-size:14px;color:var(--mute)}
+.ft-c{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px}
+.ft-cr{color:#8C817B}
+.ft-cr a,.ft-cr span{color:var(--gold-l);font-weight:500}
+.ft-cr a{display:inline;min-height:0}
+@media(max-width:600px){.ft{padding-bottom:calc(92px + env(safe-area-inset-bottom))}}

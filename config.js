@@ -13,6 +13,10 @@ window.SITE = {
   prototype: false,
 
   name: 'Dileca Encantos',
+
+  /* Assinatura no rodapé. Quando houver o endereço do site da Apex Digital,
+     colocar em url (ex.: 'https://...') e o nome passa a ser um link. */
+  credit: { name: 'Apex Digital', url: '' },
   tagline: 'Hair Style e Make Up',
 
   /* ---------- CONTACTOS ----------
@@ -27,8 +31,8 @@ window.SITE = {
   /* A preencher pela Dileca (deixar '' enquanto não houver) */
   address: 'Malanga, paragem Tendinha / Rua Major Couto, cidade de Maputo',
   hours: 'Segunda a sábado, das 8h às 19h. Domingo, das 8h às 16h.',
-  mapEmbed: '',     // endereço de incorporação do Google Maps (ver README)
-  mapLink: '',      // link normal do Google Maps
+  mapEmbed: 'https://maps.google.com/maps?q=Rua+Major+Couto+Malanga+Maputo+Mocambique&z=16&output=embed',
+  mapLink: 'https://www.google.com/maps/search/?api=1&query=Rua+Major+Couto+Malanga+Maputo+Mocambique',
 
   /* ---------- SECÇÕES ----------
      false = esconder sempre. Sem false, a secção aparece quando tiver
@@ -39,7 +43,7 @@ window.SITE = {
     transformacoes: false,
     testemunhos: false,
     faq: true,
-    mapa: false             // ligar quando houver o código do mapa
+    mapa: true
   },
 
   /* ---------- TEXTOS DA PÁGINA INICIAL (provisórios) ---------- */

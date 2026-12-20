@@ -69,6 +69,12 @@
       '<button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><i class="ic" data-i="menu"></i></button></div>' +
       '</div></header>';
   }
+  function credit() {
+    var cr = C.credit;
+    if (!cr || !cr.name) return '';
+    var n = cr.url ? '<a href="' + esc(cr.url) + '" target="_blank" rel="noopener">' + esc(cr.name) + '</a>' : '<span>' + esc(cr.name) + '</span>';
+    return '<small class="ft-cr">Desenvolvido pela ' + n + '</small>';
+  }
   function footer() {
     var l = links.map(function (x) { return '<li><a href="' + x.h + '">' + x.t + '</a></li>'; }).join('');
     var contact = '<li><a href="' + wa() + '" target="_blank" rel="noopener">WhatsApp ' + esc(C.whatsappDisplay) + '</a></li>' +
@@ -80,7 +86,7 @@
       '<div><div class="ft-brand">' + esc(C.name) + '</div><div class="ft-sl">' + esc(C.tagline) + '</div></div>' +
       '<div><h2>Páginas</h2><ul>' + l + '</ul></div>' +
       '<div><h2>Contacto</h2><ul>' + contact + '</ul></div></div>' +
-      '<div class="ft-b"></div><small>© ' + new Date().getFullYear() + ' ' + esc(C.name) + '</small></div></footer>' +
+      '<div class="ft-b"></div><div class="ft-c"><small>© ' + new Date().getFullYear() + ' ' + esc(C.name) + '. Todos os direitos reservados.</small>' + credit() + '</div></div></footer>' +
       '<a class="fab" href="' + wa('Olá! Gostaria de saber mais sobre os serviços da Dileca Encantos.') + '" target="_blank" rel="noopener" aria-label="Falar pelo WhatsApp"><i class="ic" data-i="wa"></i><span>WhatsApp</span></a>';
   }
   var hm = $('#site-header'), fm = $('#site-footer');
