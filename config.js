@@ -16,7 +16,7 @@ window.SITE = {
 
   /* Assinatura no rodapé. Quando houver o endereço do site da Apex Digital,
      colocar em url (ex.: 'https://...') e o nome passa a ser um link. */
-  credit: { name: 'Apex Digital', url: '' },
+  credit: { name: 'Apex Digital', url: 'https://wrungo74-creator.github.io/ApexDigitalMZN/' },
   tagline: 'Hair Style e Make Up',
 
   /* ---------- CONTACTOS ----------
