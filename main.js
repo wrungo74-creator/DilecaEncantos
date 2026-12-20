@@ -34,6 +34,7 @@
     img: P('<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/>'),
     scis: P('<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><path d="M8 7.5L20 18M8 16.5L20 6"/>'),
     lip: P('<path d="M3 12c3-4 5-4 9-2 4-2 6-2 9 2-3 5-6 6-9 6s-6-1-9-6z"/><path d="M3 12c4 1 14 1 18 0"/>'),
+    pin: P('<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/>'),
     clk: P('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
     play: '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.5-6.5a1 1 0 0 0 0-1.8L9.5 4.6A1 1 0 0 0 8 5.5z"/></svg>',
     close: P('<path d="M6 6l12 12M18 6L6 18"/>'),
@@ -63,14 +64,15 @@
       '<header class="hd"><div class="wrap hd-in">' +
       '<a class="brand" href="index.html" aria-label="Dileca Encantos, início"><img src="logo.png" alt="Dileca Encantos, Hair Style e Make Up" height="62"></a>' +
       '<nav class="nav" id="nav" aria-label="Principal">' + nav + '</nav>' +
-      '<div class="hd-r"><a class="tel" href="tel:+' + C.whatsapp + '"><i class="ic" data-i="tel"></i>' + esc(C.phoneDisplay) + '</a>' +
+      '<div class="hd-r"><a class="tel" href="tel:+' + C.phone + '"><i class="ic" data-i="tel"></i>' + esc(C.phoneDisplay) + '</a>' +
       '<a class="btn btn-red btn-sm" href="marcar.html">Marcar</a>' +
       '<button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><i class="ic" data-i="menu"></i></button></div>' +
       '</div></header>';
   }
   function footer() {
     var l = links.map(function (x) { return '<li><a href="' + x.h + '">' + x.t + '</a></li>'; }).join('');
-    var contact = '<li><a href="tel:+' + C.whatsapp + '">' + esc(C.phoneDisplay) + '</a></li>' +
+    var contact = '<li><a href="' + wa() + '" target="_blank" rel="noopener">WhatsApp ' + esc(C.whatsappDisplay) + '</a></li>' +
+      '<li><a href="tel:+' + C.phone + '">Chamadas ' + esc(C.phoneDisplay) + '</a></li>' +
       '<li><a href="' + esc(C.instagram) + '" target="_blank" rel="noopener">' + esc(C.instagramUser) + '</a></li>';
     if (C.address) contact += '<li>' + esc(C.address) + '</li>';
     else if (proto) contact += '<li class="tbc" style="color:#8C817B">[MORADA]</li>';
@@ -112,7 +114,7 @@
   });
   $$('[data-wa]').forEach(function (el) { el.href = wa(el.getAttribute('data-wa')); el.target = '_blank'; el.rel = 'noopener'; });
   $$('[data-insta]').forEach(function (el) { el.href = C.instagram; el.target = '_blank'; el.rel = 'noopener'; });
-  $$('[data-tel]').forEach(function (el) { el.href = 'tel:+' + C.whatsapp; });
+  $$('[data-tel]').forEach(function (el) { el.href = 'tel:+' + C.phone; });
 
   /* ---------- peças reutilizáveis ---------- */
   function ph(label, ratio, dark, noIcon) {
@@ -133,10 +135,11 @@
     list = list.slice(0, limit);
     if (!list.length) return false;
     el.innerHTML = list.map(function (s) {
-      var pic = s.img ? '<img src="' + esc(s.img) + '" alt="' + esc(s.name) + '" loading="lazy" decoding="async" style="aspect-ratio:4/3">' : ph('Foto ilustrativa', '4/3', false);
+      var pic = s.img ? '<img src="' + esc(s.img) + '" alt="' + esc(s.name) + '" loading="lazy" decoding="async" style="aspect-ratio:4/3">' : '';
+      var icon = s.img ? '' : '<div class="card-ic"><i class="ic" data-i="' + esc(s.icon || 'crown') + '"></i></div>';
       var desc = s.desc ? '<p>' + esc(s.desc) + '</p>' : (proto ? skel(2, '70%') : '');
-      var price = s.price ? '<p class="price">' + esc(s.price) + '</p>' : (proto ? '<p class="price tbc">a partir de [PREÇO]</p>' : '');
-      return '<article class="card rv">' + pic + '<div class="card-b"><h3>' + esc(s.name) + '</h3>' + desc + price +
+      var price = s.price ? '<p class="price">' + esc(s.price) + '</p>' : (C.priceNote ? '<p class="price-note">' + esc(C.priceNote) + '</p>' : (proto ? '<p class="price tbc">a partir de [PREÇO]</p>' : ''));
+      return '<article class="card rv">' + pic + '<div class="card-b">' + icon + '<h3>' + esc(s.name) + '</h3>' + desc + price +
         '<a class="btn btn-line-red btn-sm" href="marcar.html?servico=' + encodeURIComponent(s.name) + '">Pedir marcação</a></div></article>';
     }).join('');
   }
@@ -211,7 +214,8 @@
     var base = fixed ? all.filter(function (x) { return x.cat === fixed; }) : all;
     if (!base.length) return false;
     var cur = 'todos';
-    var showChips = !fixed;
+    var present = ['penteados', 'maquilhagem', 'noivas'].filter(function (k) { return base.some(function (x) { return x.cat === k; }); });
+    var showChips = !fixed && present.length > 1;
     el.innerHTML = (showChips ? '<div class="chips" role="group" aria-label="Filtrar por categoria"></div>' : '') + '<div class="masonry"></div><p class="empty" hidden>Ainda não há fotografias nesta categoria.</p>';
     var m = $('.masonry', el), empty = $('.empty', el);
     function draw() {
@@ -229,7 +233,7 @@
     }
     if (showChips) {
       var chips = $('.chips', el);
-      chips.innerHTML = [['todos', 'Todos'], ['penteados', 'Penteados'], ['maquilhagem', 'Maquilhagem'], ['noivas', 'Noivas']].map(function (c) {
+      chips.innerHTML = [['todos', 'Todos']].concat(present.map(function (k) { return [k, CAT[k]]; })).map(function (c) {
         return '<button type="button" class="chip" data-c="' + c[0] + '" aria-pressed="' + (c[0] === 'todos') + '">' + c[1] + '</button>';
       }).join('');
       chips.addEventListener('click', function (e) {
@@ -314,7 +318,8 @@
 
   /* ---------- contactos e mapa ---------- */
   function contact(el) {
-    var rows = '<div class="ci"><b>WhatsApp e telefone</b><a href="' + wa() + '" target="_blank" rel="noopener">' + esc(C.phoneDisplay) + '</a></div>' +
+    var rows = '<div class="ci"><b>WhatsApp</b><a href="' + wa() + '" target="_blank" rel="noopener">' + esc(C.whatsappDisplay) + '</a></div>' +
+      '<div class="ci"><b>Chamadas</b><a href="tel:+' + C.phone + '">' + esc(C.phoneDisplay) + '</a></div>' +
       '<div class="ci"><b>Instagram</b><a href="' + esc(C.instagram) + '" target="_blank" rel="noopener">' + esc(C.instagramUser) + '</a></div>';
     var more = function (label, val, ph_) {
       if (val) return '<div class="ci"><b>' + label + '</b><span>' + esc(val) + '</span></div>';
@@ -377,14 +382,14 @@
   /* ---------- blocos da página inicial ---------- */
   var stripEl = $('#strip');
   if (stripEl) {
-    var si = ['scis', 'lip', 'clk'];
+    var si = ['lip', 'scis', 'pin'];
     stripEl.innerHTML = (C.strip || []).map(function (t, i) {
       return '<div><i class="ic" data-i="' + (si[i] || 'crown') + '"></i>' + esc(t) + '</div>';
     }).join('');
   }
   var aboutEl = $('#about-t');
   if (aboutEl) {
-    if (C.about) aboutEl.innerHTML = '<p class="lead">' + esc(C.about) + '</p>';
+    if (C.about) aboutEl.innerHTML = C.about.split(/\n\s*\n/).map(function (t) { return '<p class="lead">' + esc(t) + '</p>'; }).join('');
     else if (proto) aboutEl.innerHTML = skel(4, '60%') + '<p class="tbc" style="font-size:15px">[História da Dileca: desde quando trabalha, formação, o que a distingue]</p>';
     aboutEl.innerHTML += '<div><a class="btn btn-dark btn-sm" href="servicos.html">Ver serviços</a></div>';
   }

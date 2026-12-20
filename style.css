@@ -288,3 +288,5 @@ dialog.lb::backdrop{background:rgba(10,8,8,.94)}
 .photos .ph{display:flex}
 .brand img{height:68px}
 @media(max-width:600px){.eyebrow{letter-spacing:.12em;font-size:11px}}
+.card-ic{width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.card-b .price-note{font-size:14px;color:var(--mute)}

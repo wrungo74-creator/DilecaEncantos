@@ -1,16 +1,21 @@
-SITE DILECA ENCANTOS (versao com todos os ficheiros soltos)
+SITE DILECA ENCANTOS (todos os ficheiros soltos, sem pastas)
 
-Carrega TODOS estes ficheiros para a mesma pasta do GitHub, sem criar subpastas:
- index.html, servicos.html, galeria.html, noivas.html, marcar.html
- style.css, config.js, main.js
- logo.png, favicon.png, apple-touch-icon.png, og.jpg
+Carrega TODOS estes ficheiros para a mesma pasta do GitHub, sem criar subpastas
+e substituindo os antigos:
+ Páginas:  index.html, servicos.html, galeria.html, marcar.html
+ Código:   style.css, config.js, main.js
+ Imagens:  hero.jpg, galeria-01.jpg ... galeria-08.jpg,
+           logo.png, favicon.png, apple-touch-icon.png, og.jpg
 
-Fotos e videos: carrega tambem soltos, na mesma pasta, e escreve so o nome
-do ficheiro no config.js. Exemplo:
- { src: 'noiva-01.jpg', cat: 'noivas', alt: 'Penteado apanhado' }
- hero: { image: 'principal.jpg' }
- videos: { src: 'noiva-01.mp4', poster: 'capa-01.jpg', title: 'Penteado de noiva' }
+Apaga do repositório o noivas.html antigo e as pastas css, js e img, se existirem.
+Se a página ficar igual, limpa a cache do navegador.
 
-Tudo o que muda esta em config.js (textos, precos, contactos, fotos, morada).
-prototype: true mostra espacos em branco; prototype: false esconde o que estiver vazio.
-Confirmar: o numero 845 569 583 e o WhatsApp comercial?
+Tudo o que muda está em config.js (textos, contactos, serviços, fotos, FAQ).
+Para juntar fotos novas: carrega-as soltas e acrescenta uma linha em "gallery",
+só com o nome do ficheiro. Se houver mais do que uma categoria
+(penteados, maquilhagem, noivas), os filtros aparecem sozinhos.
+
+Escondido por agora (ligar em "sections" no config.js quando houver conteúdo):
+ noivas (página própria), videos, transformacoes (antes e depois),
+ testemunhos, mapa.
+Horário: preencher "hours" e a resposta da pergunta do horário no FAQ.
